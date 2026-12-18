@@ -124,7 +124,7 @@ mark { padding: 0 0.25em; border-radius: 0.2em; background: var(--amarelo); colo
   color: #fff; font-size: 1.25rem; font-weight: 900; letter-spacing: -0.02em; text-decoration: none;
 }
 .marca-simbolo { width: auto; height: 2.75rem; }
-.escudo { width: 6rem; height: auto; }
+.escudo { width: auto; height: 8rem; }
 .capa-rede { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; }
 .capa-rede:hover { color: var(--azul-claro); }
 
