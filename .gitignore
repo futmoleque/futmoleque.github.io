@@ -1,0 +1,14 @@
+# Pasta que o deploy monta (não vai para o repositório)
+_site/
+
+# Segredos (o repositório é público)
+.env
+.env.*
+*.pem
+*.key
+
+# IDEs e sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
