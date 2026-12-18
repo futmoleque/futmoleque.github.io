@@ -1,0 +1,29 @@
+# Validar site: confere o HTML (html-validate) e procura links quebrados (linkinator)
+# em todo PR e em todo push na main. As ferramentas rodam pelo npx, sem package.json.
+# Instagram e Facebook ficam de fora da busca de links: recusam robôs.
+
+name: Validar site
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: Validar site
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: HTML
+        run: npx --yes html-validate@11 index.html 404.html
+      - name: Links
+        run: npx --yes linkinator@8 . --recurse --skip "instagram\.com|facebook\.com|futmoleque\.github\.io"
