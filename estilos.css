@@ -130,6 +130,7 @@ mark { padding: 0 0.25em; border-radius: 0.2em; background: var(--amarelo); colo
 
 .capa-corpo { display: grid; gap: var(--espaco-4); padding-block: clamp(2.5rem, 1.5rem + 5vw, 5rem) var(--espaco-5); }
 h1 { max-width: 14ch; font-size: clamp(2.6rem, 1.6rem + 5vw, 4.5rem); line-height: 1.02; }
+.capa-escudo { justify-self: start; width: auto; height: 11rem; filter: drop-shadow(0 1rem 2rem rgb(0 0 0 / 0.6)); }
 .capa-sub { max-width: 40rem; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); }
 .metadados { display: flex; flex-wrap: wrap; gap: var(--espaco-3) var(--espaco-5); margin: 0; }
 .metadados dt { font-size: 0.8125rem; }
@@ -250,6 +251,9 @@ h1 { max-width: 14ch; font-size: clamp(2.6rem, 1.6rem + 5vw, 4.5rem); line-heigh
 }
 @media (min-width: 56rem) {
   .painel-corpo { grid-template-columns: 1fr 1fr; }
+  .capa-corpo { grid-template-columns: 1fr auto; column-gap: var(--espaco-5); }
+  .capa-corpo > * { grid-column: 1; }
+  .capa-escudo { grid-column: 2; grid-row: 1 / span 6; align-self: center; height: clamp(18rem, 12rem + 12vw, 26rem); }
   .cartoes { grid-template-columns: repeat(3, 1fr); }
   .rodape-corpo { grid-template-columns: 1fr auto; align-items: center; }
 }
